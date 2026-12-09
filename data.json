@@ -255,7 +255,7 @@
     "id": "app_43",
     "name": "카카오 T",
     "category": "교통 · 지도 · 내비",
-    "icon": ""
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c3/a7/7f/c3a77f60-a29b-7b2f-f406-2e6e699ba215/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/100x100bb.jpg"
   },
   {
     "id": "app_44",
@@ -333,43 +333,43 @@
     "id": "app_56",
     "name": "Uber",
     "category": "교통 · 지도 · 내비",
-    "icon": ""
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/94/20/78/94207816-60a2-d250-48bc-2343508b4ff0/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/100x100bb.jpg"
   },
   {
     "id": "app_57",
     "name": "네이버 사전",
     "category": "학교 · 공부 · 문서",
-    "icon": ""
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/23/03/53/23035389-dc5f-3bf0-e4d0-2243d7f84522/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg"
   },
   {
     "id": "app_58",
     "name": "번역",
     "category": "학교 · 공부 · 문서",
-    "icon": ""
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9b/d5/55/9bd555c9-3e09-b69f-64d5-41265f3c8a62/TranslateApp-0-0-1x_U007epad-0-0-0-1-0-0-0-85-220.png/100x100bb.jpg"
   },
   {
     "id": "app_59",
     "name": "스프레드시트",
     "category": "학교 · 공부 · 문서",
-    "icon": ""
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/90/e0/86/90e08613-ce51-ba0a-f479-b6b20e137ca6/sheets_2026q3_ios-0-0-1x_U007epad-0-0-0-1-0-0-0-0-85-220.png/100x100bb.jpg"
   },
   {
     "id": "app_60",
     "name": "아주대학교",
     "category": "학교 · 공부 · 문서",
-    "icon": ""
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ae/79/86/ae79860c-99a0-fc38-df95-b24f757b49d4/AppIcon-1x_U007emarketing-0-6-0-85-220-0.png/100x100bb.jpg"
   },
   {
     "id": "app_61",
     "name": "아주대학교 중앙도서관",
     "category": "학교 · 공부 · 문서",
-    "icon": ""
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/37/71/4c/37714c86-3d9a-6c35-1e31-e4011780a524/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/100x100bb.jpg"
   },
   {
     "id": "app_62",
     "name": "아주톡톡",
     "category": "학교 · 공부 · 문서",
-    "icon": ""
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b0/25/c8/b025c84d-b3f9-35d4-1b57-97f494b66ca3/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg"
   },
   {
     "id": "app_63",
@@ -381,19 +381,19 @@
     "id": "app_64",
     "name": "콴다",
     "category": "학교 · 공부 · 문서",
-    "icon": ""
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/66/7f/c8/667fc8ec-8899-92bd-6327-44a85aadbb6f/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/100x100bb.jpg"
   },
   {
     "id": "app_65",
     "name": "한컴독스 (오피스)",
     "category": "학교 · 공부 · 문서",
-    "icon": ""
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b2/94/01/b29401a2-34f0-1580-5a15-8f278ad77653/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-0-0-85-220.png/100x100bb.jpg"
   },
   {
     "id": "app_66",
     "name": "Acrobat",
     "category": "학교 · 공부 · 문서",
-    "icon": ""
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a9/89/fc/a989fcd0-3f67-c2b2-9611-0386007ed3f6/ReleaseAppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/100x100bb.jpg"
   },
   {
     "id": "app_67",
@@ -411,19 +411,19 @@
     "id": "app_69",
     "name": "Excel",
     "category": "학교 · 공부 · 문서",
-    "icon": ""
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c5/ee/39/c5ee39e3-d1b0-7915-dab6-935768ba436f/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-0-0-0-85-220.png/100x100bb.jpg"
   },
   {
     "id": "app_70",
     "name": "Goodnotes",
     "category": "학교 · 공부 · 문서",
-    "icon": ""
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a1/dd/28/a1dd280f-6fe7-e875-5749-8af4a84e89c9/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg"
   },
   {
     "id": "app_71",
     "name": "Papago",
     "category": "학교 · 공부 · 문서",
-    "icon": ""
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/40/b7/49/40b74947-2cdd-7380-f2fd-aaba19b27e09/Icon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.jpg"
   },
   {
     "id": "app_72",
@@ -441,7 +441,7 @@
     "id": "app_74",
     "name": "Word",
     "category": "학교 · 공부 · 문서",
-    "icon": ""
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3f/87/a4/3f87a4dc-d4e9-0a0d-d2b9-df183d7cc5d5/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-0-0-0-85-220.png/100x100bb.jpg"
   },
   {
     "id": "app_75",
