@@ -459,8 +459,9 @@
           <label for="appIconInput">아이콘 이미지 URL (비워 두면 App Store에서 자동 검색)</label>
           <input type="url" class="input" id="appIconInput" placeholder="선택 사항 (비워 두면 자동 연동)" />
         </div>
-        <div class="field full">
-          <button type="submit" class="btn btn-primary" id="addSubmitBtn">앱 추가하기</button>
+        <div class="field full" style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="submit" class="btn btn-primary" id="addSubmitBtn" style="flex: 1;">앱 추가하기</button>
+          <button type="button" class="btn" id="fillIconsBtn">🔍 빈 아이콘 채우기</button>
         </div>
       </form>
     </section>
@@ -849,6 +850,35 @@
         document.getElementById('countBadge').textContent = `${totalShown}개`;
         container.innerHTML = sections || '<div class="empty-state">검색 조건에 맞는 앱이 없어요.</div>';
       }
+
+      document.getElementById('fillIconsBtn').addEventListener('click', async () => {
+        if (!isAdmin || !dataLoaded) return;
+        const missing = apps.filter((a) => !a.icon);
+        if (missing.length === 0) {
+          showToast('모든 앱에 아이콘이 이미 있어요!');
+          return;
+        }
+        const btn = document.getElementById('fillIconsBtn');
+        btn.disabled = true;
+        const batch = missing.slice(0, 15);
+        let filled = 0;
+        for (let i = 0; i < batch.length; i++) {
+          btn.textContent = `아이콘 찾는 중 (${i + 1}/${batch.length})...`;
+          const icon = await searchAppStoreIcon(batch[i].name);
+          if (icon) {
+            batch[i].icon = icon;
+            filled++;
+          }
+          await new Promise((r) => setTimeout(r, 1200));
+        }
+        btn.disabled = false;
+        btn.textContent = '🔍 빈 아이콘 채우기';
+        if (filled > 0) {
+          commitToGitHub(`아이콘 ${filled}개 보충`);
+        } else {
+          showToast('지금은 App Store 요청 제한 중이에요. 1분 뒤 다시 눌러 주세요.');
+        }
+      });
 
       document.getElementById('addAppForm').addEventListener('submit', async (e) => {
         e.preventDefault();
