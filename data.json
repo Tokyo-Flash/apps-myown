@@ -1,0 +1,926 @@
+[
+  {
+    "id": "app_1",
+    "name": "건강보험25시",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/cc/16/0b/cc160b54-003c-5e1e-ecae-9be3dab70782/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_2",
+    "name": "경기지역화폐",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/08/62/c9/0862c984-eb16-9e53-e4ea-3294b9c4d1e6/Ggcard-AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_3",
+    "name": "국세청 손택스",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/de/47/12/de47127c-2c23-77a4-fa7b-c2d14256d198/AppIcon-0-0-1x_U007emarketing-0-0-0-11-0-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_4",
+    "name": "모두의카드",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4c/65/38/4c653833-d24c-47fa-d3b5-3ade79d2772b/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_5",
+    "name": "모바일티머니",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/59/d9/54/59d95472-85f1-7910-2ecd-0103f2071b2f/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_6",
+    "name": "미래에셋증권",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/95/c4/d4/95c4d4bf-94b3-4632-940b-0b7786d92638/AppIcon-0-0-1x_U007ephone-0-1-sRGB-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_7",
+    "name": "네이버페이",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ee/91/01/ee9101c8-131f-9a3f-9ba6-d780e0225649/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_8",
+    "name": "신한 슈퍼SOL",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0b/5c/17/0b5c17b0-955f-2538-648a-0a22fbc03dfc/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_9",
+    "name": "신한카드",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c6/a6/dc/c6a6dc8d-d6b4-3d31-537d-b350cc7dea8c/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_10",
+    "name": "신한투자증권",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bc/16/32/bc1632ae-f3b6-60f6-494f-b83f1dd8e968/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_11",
+    "name": "우리WON뱅킹",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4e/d0/1d/4ed01ddf-6c1e-8d39-79ad-3dbdba2f3719/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_12",
+    "name": "카카오뱅크",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/95/db/8d/95db8d3e-8846-c23c-f9ad-a72203cb53ef/AppIcon_real-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_13",
+    "name": "카카오페이",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e1/c3/87/e1c38779-4bef-d9ae-1ef6-34676fa9397d/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_14",
+    "name": "토스",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d9/65/61/d96561a4-e9a6-0afe-a192-f3a90805986c/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_15",
+    "name": "하나은행",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/90/47/6e/90476ed0-fb0f-8f62-f387-173a156bb99b/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_16",
+    "name": "현대카드",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/cf/0f/7a/cf0f7a50-321c-da56-27ff-2f974e8e002f/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_17",
+    "name": "Alipay",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b3/b9/3d/b3b93d6d-3fc8-8a82-7239-32a2cf900bfe/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_18",
+    "name": "IBK기업은행",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3d/8a/87/3d8a8796-c14a-f281-2d2a-d9f9ce999abd/AppIcon-0-1x_U007ephone-0-1-0-sRGB-85-220-0.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_19",
+    "name": "KB Pay",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/58/f0/fd/58f0fde3-5865-cf76-d08f-1a492df3e09a/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_20",
+    "name": "KB스타뱅킹",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/80/51/3f/80513f60-d263-83ba-b23d-a52581c25793/AppIcon-0-0-1x_U007epad-0-9-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_21",
+    "name": "NH스마트뱅킹",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6b/08/68/6b086898-454f-7c04-6b09-33d25949247d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_22",
+    "name": "NH올원뱅크",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/16/82/56/16825679-15e2-8684-4275-d778885bbfc3/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_23",
+    "name": "travel Wallet",
+    "category": "금융 · 결제",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f2/bf/1a/f2bf1a12-2803-1bf3-8b36-c5f0bfec7401/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_24",
+    "name": "공차",
+    "category": "쇼핑 · 배달",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6f/0f/c0/6f0fc0aa-1621-1c1b-7123-ae259274e145/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_25",
+    "name": "당근",
+    "category": "쇼핑 · 배달",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f2/96/b0/f296b06d-a8a0-36ee-d71e-5bf76dd04212/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_26",
+    "name": "淘宝",
+    "category": "쇼핑 · 배달",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f7/13/a5/f713a5cd-9316-f7f3-9802-fbad55762c04/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_27",
+    "name": "무신사",
+    "category": "쇼핑 · 배달",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/86/96/7c/86967c4c-5cf9-58d9-476e-1ce9add79465/iOS26Appicon-0-0-1x_U007epad-0-1-P3-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_28",
+    "name": "배달의민족",
+    "category": "쇼핑 · 배달",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b1/84/5a/b1845a20-4027-7d68-17a6-116295939e86/AppIcon-Default-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_29",
+    "name": "버거킹",
+    "category": "쇼핑 · 배달",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ac/7d/29/ac7d297d-c595-427f-7766-cb784216e412/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_30",
+    "name": "번개장터",
+    "category": "쇼핑 · 배달",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/22/1b/2a/221b2a07-a359-e9ec-b3b5-c96c5eb96db5/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_31",
+    "name": "스타벅스",
+    "category": "쇼핑 · 배달",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b5/3e/bb/b53ebb88-401d-417b-bcda-d4ed51252bcc/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_32",
+    "name": "요기요",
+    "category": "쇼핑 · 배달",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4e/de/4a/4ede4ae5-8626-9fe2-c3a4-81bf975c7f1f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_33",
+    "name": "쿠팡",
+    "category": "쇼핑 · 배달",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/48/5a/5d/485a5dc9-14d4-da61-a768-736d9d2f4c5c/AppIcon-0-0-1x_U007emarketing-0-11-0-sRGB-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_34",
+    "name": "쿠팡이츠",
+    "category": "쇼핑 · 배달",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/83/06/65/83066515-55f7-46e5-570d-84e00ecb95ee/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_35",
+    "name": "Dianping",
+    "category": "쇼핑 · 배달",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/f3/c5/dcf3c59c-ad17-7bea-5972-ccd8a164deb9/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.jpeg/100x100bb.jpg"
+  },
+  {
+    "id": "app_36",
+    "name": "JD",
+    "category": "쇼핑 · 배달",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/aa/22/0b/aa220b2c-8222-cce8-2101-b743dcf9cda2/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_37",
+    "name": "KFC",
+    "category": "쇼핑 · 배달",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/87/98/d3/8798d305-3f9e-8f9b-e5ed-bf1b2977955b/AppIconDooms-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_38",
+    "name": "McDonald's",
+    "category": "쇼핑 · 배달",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fc/92/0b/fc920b44-c045-5927-5391-13d06fdfcf05/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_39",
+    "name": "N+스토어",
+    "category": "쇼핑 · 배달",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/94/b9/c8/94b9c811-8e59-5522-cc50-bf3cc7087b65/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_40",
+    "name": "네이버지도",
+    "category": "교통 · 여행 · 지도",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/62/ce/51/62ce51f8-26b2-a0fd-3945-5a01c03427b8/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_41",
+    "name": "대한항공",
+    "category": "교통 · 여행 · 지도",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b2/70/f3/b270f372-49eb-d671-56df-05d1166f5b6a/IconStorybook-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_42",
+    "name": "아시아나항공",
+    "category": "교통 · 여행 · 지도",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/67/0e/2c/670e2cb4-aa9c-42cd-821e-b015d5639937/AppIcon-0-0-1x_U007epad-0-9-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_43",
+    "name": "카카오 T",
+    "category": "교통 · 여행 · 지도",
+    "icon": ""
+  },
+  {
+    "id": "app_44",
+    "name": "카카오맵",
+    "category": "교통 · 여행 · 지도",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ef/18/b9/ef18b905-0922-e0b0-582d-245de28c2941/AppIconStore-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_45",
+    "name": "코레일톡",
+    "category": "교통 · 여행 · 지도",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9e/8f/75/9e8f757d-3d08-acf1-70b8-9a8174caf1f6/AppIconNew-0-0-1x_U007ephone-0-11-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_46",
+    "name": "티머니GO",
+    "category": "교통 · 여행 · 지도",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/39/95/54/39955416-c50b-2a61-0aaa-844c21556bb3/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_47",
+    "name": "Agoda",
+    "category": "교통 · 여행 · 지도",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c7/17/38/c7173854-7deb-d41f-d556-151ed3c6181d/AppIcon-0-0-1x_U007epad-0-1-0-0-0-GLES2_U002c0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_48",
+    "name": "Airbnb",
+    "category": "교통 · 여행 · 지도",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/80/99/b4/8099b43f-63f9-6fcd-1759-3b7a873d8fcb/AppIcon-0-0-1x_U007epad-0-1-0-0-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_49",
+    "name": "Amap",
+    "category": "교통 · 여행 · 지도",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/08/4c/25/084c25c7-467d-23f2-7faf-56fbc8843317/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_50",
+    "name": "Cathay Pacific",
+    "category": "교통 · 여행 · 지도",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/45/6c/ca/456cca15-8cd5-0e22-d1ba-64cd410b036f/AppIcon_80-1x_U007emarketing-0-8-0-85-220-0.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_51",
+    "name": "China Eastern",
+    "category": "교통 · 여행 · 지도",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/24/71/53/247153aa-04fc-5aba-d723-f730e02195b9/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_52",
+    "name": "Google Maps",
+    "category": "교통 · 여행 · 지도",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/21/8f/d1/218fd144-77c9-b26d-fe24-5bc172909c65/maps_2025-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_53",
+    "name": "ICN SMARTPASS",
+    "category": "교통 · 여행 · 지도",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a3/0e/bd/a30ebd1a-0661-99fc-7edc-bfc609a66c47/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_54",
+    "name": "TMAP",
+    "category": "교통 · 여행 · 지도",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/59/0d/f5/590df5cb-98aa-c400-b783-8ca1ecb4bfab/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_55",
+    "name": "Trip.com",
+    "category": "교통 · 여행 · 지도",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/97/e7/a997e772-80d9-485f-a5d2-b627793cc3c5/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_56",
+    "name": "Uber",
+    "category": "교통 · 여행 · 지도",
+    "icon": ""
+  },
+  {
+    "id": "app_57",
+    "name": "네이버 사전",
+    "category": "학교 · 공부 · 문서",
+    "icon": ""
+  },
+  {
+    "id": "app_58",
+    "name": "번역",
+    "category": "학교 · 공부 · 문서",
+    "icon": ""
+  },
+  {
+    "id": "app_59",
+    "name": "스프레드시트",
+    "category": "학교 · 공부 · 문서",
+    "icon": ""
+  },
+  {
+    "id": "app_60",
+    "name": "아주대학교",
+    "category": "학교 · 공부 · 문서",
+    "icon": ""
+  },
+  {
+    "id": "app_61",
+    "name": "아주대학교 중앙도서관",
+    "category": "학교 · 공부 · 문서",
+    "icon": ""
+  },
+  {
+    "id": "app_62",
+    "name": "아주톡톡",
+    "category": "학교 · 공부 · 문서",
+    "icon": ""
+  },
+  {
+    "id": "app_63",
+    "name": "에브리타임",
+    "category": "학교 · 공부 · 문서",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b6/38/b0/b638b0d5-d605-e782-7de7-c7e50603a68c/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_64",
+    "name": "콴다",
+    "category": "학교 · 공부 · 문서",
+    "icon": ""
+  },
+  {
+    "id": "app_65",
+    "name": "한컴독스 (오피스)",
+    "category": "학교 · 공부 · 문서",
+    "icon": ""
+  },
+  {
+    "id": "app_66",
+    "name": "Acrobat",
+    "category": "학교 · 공부 · 문서",
+    "icon": ""
+  },
+  {
+    "id": "app_67",
+    "name": "Blackboard",
+    "category": "학교 · 공부 · 문서",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/67/65/2c/67652c37-77b6-7cd9-bc88-1291a16d63b0/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_68",
+    "name": "Duolingo",
+    "category": "학교 · 공부 · 문서",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/af/06/41/af06418d-cf1f-f8df-b7c9-a4be01124b42/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_69",
+    "name": "Excel",
+    "category": "학교 · 공부 · 문서",
+    "icon": ""
+  },
+  {
+    "id": "app_70",
+    "name": "Goodnotes",
+    "category": "학교 · 공부 · 문서",
+    "icon": ""
+  },
+  {
+    "id": "app_71",
+    "name": "Papago",
+    "category": "학교 · 공부 · 문서",
+    "icon": ""
+  },
+  {
+    "id": "app_72",
+    "name": "Pleco",
+    "category": "학교 · 공부 · 문서",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/77/df/c0/77dfc073-4905-ad59-a486-e097567b9659/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_73",
+    "name": "PowerPoint",
+    "category": "학교 · 공부 · 문서",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/07/f4/a9/07f4a9d4-77ab-7395-0155-2e5da5c2f62a/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-0-0-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_74",
+    "name": "Word",
+    "category": "학교 · 공부 · 문서",
+    "icon": ""
+  },
+  {
+    "id": "app_75",
+    "name": "계산기",
+    "category": "AI · 생산성 · 개발",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f4/35/37/f435379c-2c09-a52a-1bbc-326d8cd54853/calculatorCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_76",
+    "name": "단축어",
+    "category": "AI · 생산성 · 개발",
+    "icon": ""
+  },
+  {
+    "id": "app_77",
+    "name": "메모",
+    "category": "AI · 생산성 · 개발",
+    "icon": ""
+  },
+  {
+    "id": "app_78",
+    "name": "미리 알림",
+    "category": "AI · 생산성 · 개발",
+    "icon": ""
+  },
+  {
+    "id": "app_79",
+    "name": "미리보기",
+    "category": "AI · 생산성 · 개발",
+    "icon": ""
+  },
+  {
+    "id": "app_80",
+    "name": "시계",
+    "category": "AI · 생산성 · 개발",
+    "icon": ""
+  },
+  {
+    "id": "app_81",
+    "name": "암호",
+    "category": "AI · 생산성 · 개발",
+    "icon": ""
+  },
+  {
+    "id": "app_82",
+    "name": "워드프레스",
+    "category": "AI · 생산성 · 개발",
+    "icon": ""
+  },
+  {
+    "id": "app_83",
+    "name": "캘린더",
+    "category": "AI · 생산성 · 개발",
+    "icon": ""
+  },
+  {
+    "id": "app_84",
+    "name": "파일",
+    "category": "AI · 생산성 · 개발",
+    "icon": ""
+  },
+  {
+    "id": "app_85",
+    "name": "피클",
+    "category": "AI · 생산성 · 개발",
+    "icon": ""
+  },
+  {
+    "id": "app_86",
+    "name": "Canva",
+    "category": "AI · 생산성 · 개발",
+    "icon": ""
+  },
+  {
+    "id": "app_87",
+    "name": "ChatGPT",
+    "category": "AI · 생산성 · 개발",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d1/e5/17/d1e517d9-869a-532a-a907-c8e70b0c19fd/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_88",
+    "name": "Claude",
+    "category": "AI · 생산성 · 개발",
+    "icon": ""
+  },
+  {
+    "id": "app_89",
+    "name": "Drive",
+    "category": "AI · 생산성 · 개발",
+    "icon": ""
+  },
+  {
+    "id": "app_90",
+    "name": "Gemini",
+    "category": "AI · 생산성 · 개발",
+    "icon": ""
+  },
+  {
+    "id": "app_91",
+    "name": "Gmail",
+    "category": "AI · 생산성 · 개발",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/45/d4/e9/45d4e97b-63f4-944f-b523-477e218b633e/gmail_2026_ios-0-0-1x_U007epad-0-0-0-1-0-0-0-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_92",
+    "name": "Google",
+    "category": "AI · 생산성 · 개발",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fd/98/b4/fd98b4f4-39d5-d967-afb4-ce3260dc77c7/SuperG_ios26-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_93",
+    "name": "Google Calendar",
+    "category": "AI · 생산성 · 개발",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4d/ae/3d/4dae3d91-789c-be99-cedb-b8d10a1fb2ee/calendar_2026_ios-0-0-1x_U007epad-0-0-0-1-0-0-0-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_94",
+    "name": "Mail",
+    "category": "AI · 생산성 · 개발",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6e/20/b2/6e20b217-8f80-9b20-136f-50ee09e2937c/mailCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_95",
+    "name": "MYBOX",
+    "category": "AI · 생산성 · 개발",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9d/b6/a9/9db6a9ac-1931-6d3e-7ea4-b86b4b2dc789/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_96",
+    "name": "Notion",
+    "category": "AI · 생산성 · 개발",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/aa/6e/5f/aa6e5f33-ae8b-f79d-d303-0dee7956326e/AppIconProd-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_97",
+    "name": "OneDrive",
+    "category": "AI · 생산성 · 개발",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fc/38/4a/fc384a3a-582e-e581-7693-2b22b89daddf/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_98",
+    "name": "Perplexity",
+    "category": "AI · 생산성 · 개발",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7f/d4/63/7fd4634b-0c07-1902-ae9a-6741299f8611/AppIcon-0-0-1x_U007epad-0-0-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_99",
+    "name": "Safari",
+    "category": "AI · 생산성 · 개발",
+    "icon": ""
+  },
+  {
+    "id": "app_100",
+    "name": "Chrome",
+    "category": "AI · 생산성 · 개발",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5e/76/4e/5e764e10-747b-7e2f-009c-15d2e7d5c3f1/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_101",
+    "name": "VestMail",
+    "category": "AI · 생산성 · 개발",
+    "icon": ""
+  },
+  {
+    "id": "app_102",
+    "name": "길건너 친구들",
+    "category": "SNS · 미디어 · 게임",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6f/cb/b5/6fcbb533-3c3a-dc4e-ee88-86d3d7b522d4/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_103",
+    "name": "디시인사이드",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_104",
+    "name": "메시지",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_105",
+    "name": "사진",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_106",
+    "name": "음악",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_107",
+    "name": "카카오톡",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_108",
+    "name": "쿠팡플레이",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_109",
+    "name": "클래시 로얄",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_110",
+    "name": "CGV",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_111",
+    "name": "Color Slide",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_112",
+    "name": "Discord",
+    "category": "SNS · 미디어 · 게임",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ba/3e/be/ba3ebe50-eeef-1d18-4e11-4bf28f57cdf6/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_113",
+    "name": "FaceTime",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_114",
+    "name": "FotMob",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_115",
+    "name": "Games",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_116",
+    "name": "Geometry Lite",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_117",
+    "name": "Instagram",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_118",
+    "name": "LINE",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_119",
+    "name": "NAVER",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_120",
+    "name": "Netflix",
+    "category": "SNS · 미디어 · 게임",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fa/55/b4/fa55b423-2631-0d22-b5b1-786f735e57c6/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_121",
+    "name": "Steam",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_122",
+    "name": "SubZero",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_123",
+    "name": "Tetris",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_124",
+    "name": "Threads",
+    "category": "SNS · 미디어 · 게임",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d1/5d/5f/d15d5fd2-d1a8-80f1-d19f-19cc11e2435b/Prod-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_125",
+    "name": "TV",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_126",
+    "name": "WeChat",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_127",
+    "name": "X",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_128",
+    "name": "YouTube",
+    "category": "SNS · 미디어 · 게임",
+    "icon": ""
+  },
+  {
+    "id": "app_129",
+    "name": "건강",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_130",
+    "name": "나라사랑포털",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_131",
+    "name": "나의 찾기",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_132",
+    "name": "나침반",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_133",
+    "name": "날씨",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_134",
+    "name": "리모컨",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_135",
+    "name": "모요",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_136",
+    "name": "법무부",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_137",
+    "name": "想家社区",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_138",
+    "name": "연락처",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_139",
+    "name": "예비군",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_140",
+    "name": "유니콘 HTTPS",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_141",
+    "name": "측정",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_142",
+    "name": "팁",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_143",
+    "name": "확대기",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_144",
+    "name": "App Store",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_145",
+    "name": "e-병무지갑",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_146",
+    "name": "FoxPeek",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_147",
+    "name": "kt M모바일",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_148",
+    "name": "MiRi",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_149",
+    "name": "Nike Run Club",
+    "category": "생활 · 건강 · 유틸",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a8/69/99/a8699996-b454-c72e-9736-496143873495/AppIconProd-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg"
+  },
+  {
+    "id": "app_150",
+    "name": "PASS",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_151",
+    "name": "Playground",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_152",
+    "name": "SK 7mobile",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_153",
+    "name": "Speedtest",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  },
+  {
+    "id": "app_154",
+    "name": "TheDayBefore",
+    "category": "생활 · 건강 · 유틸",
+    "icon": ""
+  }
+]

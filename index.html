@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내 앱 목록 · My Apps</title>
+  <meta name="description" content="사용 중인 아이폰 앱 목록. 카테고리별 분류, 검색, 앱 아이콘 및 관리자 동기화를 지원합니다." />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="lVM3pWuEcfrztRC3gtB-I_K-XL2TiiXlfY2x2NL_46o" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="내 앱 목록 · My Apps" />
+  <meta property="og:description" content="사용 중인 아이폰 앱 목록. 카테고리별 분류, 검색, 앱 아이콘 및 관리자 동기화를 지원합니다." />
+  <meta property="og:url" content="https://tokyo-flash.github.io/apps-myown/" />
+  <link rel="canonical" href="https://tokyo-flash.github.io/apps-myown/" />
+  <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --ok: #15803d;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: var(--surface-muted); }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 10px 16px;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fff;
+    }
+
+    .btn-danger:hover { background: var(--danger-soft); }
+
+    .sync-status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-status.ok { color: var(--ok); }
+    .sync-status.error { color: var(--danger); }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .add-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    .input:focus, select:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .count-badge {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-tab:hover { color: var(--text); }
+
+    .cat-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .cat-section { margin-bottom: 24px; }
+
+    .cat-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 0 2px 10px;
+    }
+
+    .cat-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .cat-count {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .app-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+    }
+
+    .app-icon-fallback {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #4f46e5;
+      background: #eef2ff;
+      border: 1px solid #e0e7ff;
+    }
+
+    .app-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .app-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-cat {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h3 { margin: 0; font-size: 1.05rem; }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .app-grid, .add-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div>
+          <h1>📱 내 앱 목록</h1>
+          <p class="brand-sub">보유 중인 앱을 카테고리별로 모아 보고 관리합니다</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="sync-status" id="syncStatus"></span>
+        <button type="button" class="btn" id="adminBtn">🔒 관리자</button>
+        <button type="button" class="btn" id="logoutBtn" hidden>로그아웃</button>
+      </div>
+    </header>
+
+    <section class="panel" id="addPanel" hidden>
+      <h2 class="panel-title">➕ 새 앱 추가 (App Store 아이콘 자동 검색)</h2>
+      <form id="addAppForm" class="add-grid">
+        <div class="field">
+          <label for="appNameInput">앱 이름</label>
+          <input type="text" class="input" id="appNameInput" placeholder="예: 카카오톡" required />
+        </div>
+        <div class="field">
+          <label for="appCategoryInput">카테고리</label>
+          <select id="appCategoryInput">
+            <option value="금융 · 결제">금융 · 결제</option>
+            <option value="쇼핑 · 배달">쇼핑 · 배달</option>
+            <option value="교통 · 여행 · 지도">교통 · 여행 · 지도</option>
+            <option value="학교 · 공부 · 문서">학교 · 공부 · 문서</option>
+            <option value="AI · 생산성 · 개발">AI · 생산성 · 개발</option>
+            <option value="SNS · 미디어 · 게임">SNS · 미디어 · 게임</option>
+            <option value="생활 · 건강 · 유틸">생활 · 건강 · 유틸</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="appIconInput">아이콘 이미지 URL (비워 두면 App Store에서 자동 검색)</label>
+          <input type="url" class="input" id="appIconInput" placeholder="선택 사항 (비워 두면 자동 연동)" />
+        </div>
+        <div class="field full">
+          <button type="submit" class="btn btn-primary" id="addSubmitBtn">앱 추가하기</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="toolbar">
+      <div class="search-row">
+        <input type="search" class="search-input" id="searchInput" placeholder="앱 이름 검색..." />
+        <span class="count-badge" id="countBadge">0개</span>
+      </div>
+      <div class="cat-tabs" id="catTabs"></div>
+    </div>
+
+    <main id="appContainer"></main>
+  </div>
+
+  <div class="modal-backdrop" id="adminModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🔐 관리자 잠금 해제</h3>
+        <button type="button" class="btn btn-sm" id="closeAdminModalBtn">닫기</button>
+      </div>
+      <form id="adminForm">
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0;">
+          관리자 비밀번호를 입력하면 앱을 추가·삭제해 GitHub에 동기화할 수 있습니다.
+        </p>
+        <div class="field">
+          <label for="adminPasswordInput">관리자 비밀번호</label>
+          <input type="password" class="input" id="adminPasswordInput" placeholder="비밀번호 입력" autocomplete="current-password" required />
+        </div>
+        <div class="error-msg" id="adminErrorMsg"></div>
+        <div style="margin-top: 14px; display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="submit" class="btn btn-primary">잠금 해제</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const OWNER = 'Tokyo-Flash';
+      const REPO = 'apps-myown';
+      const FILE_PATH = 'data.json';
+      const CONTENTS_URL = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`;
+      const TOKEN_KEY = 'apps_myown_admin_token_v1';
+      const ADMIN_BOX = {"salt":"IrwvNdJ17KR1Pt/VyCOZKg==","iv":"MR8KouSVL6rzso7+","data":"zipzRmj5chAQtsY6SK8foIYNBjp2E8rZoX6O+yb2c4Ru3X78A1TRm/JgEwmVk9utWry1IqYD+US+5jDsT5rSymwE04QfuDzkN6ng5H400NwVh5+0RMMpVYuuorluvQFS9C2Xt5ZLiOCVzffIZw==","iterations":250000};
+
+      const CATEGORIES = [
+        '금융 · 결제',
+        '쇼핑 · 배달',
+        '교통 · 여행 · 지도',
+        '학교 · 공부 · 문서',
+        'AI · 생산성 · 개발',
+        'SNS · 미디어 · 게임',
+        '생활 · 건강 · 유틸'
+      ];
+
+      let apps = [];
+      let fileSha = null;
+      let adminToken = '';
+      let isAdmin = false;
+      let dataLoaded = false;
+      let isLoadingData = true;
+      let loadError = '';
+      let syncing = false;
+      let commitQueued = false;
+      let queuedLabel = '';
+
+      let activeCat = 'all';
+      let query = '';
+      let toastTimer = null;
+      let syncStatusTimer = null;
+
+      function b64ToBytes(b64) {
+        const bin = window.atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      async function decryptAdminBox(password) {
+        const subtle = window.crypto && window.crypto.subtle;
+        if (!subtle) throw new Error('이 브라우저는 암호 해제를 지원하지 않습니다.');
+        const baseKey = await subtle.importKey(
+          'raw',
+          new TextEncoder().encode(password),
+          { name: 'PBKDF2' },
+          false,
+          ['deriveKey']
+        );
+        const key = await subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64ToBytes(ADMIN_BOX.salt), iterations: ADMIN_BOX.iterations, hash: 'SHA-256' },
+          baseKey,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+        try {
+          const plain = await subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(ADMIN_BOX.iv) }, key, b64ToBytes(ADMIN_BOX.data));
+          return new TextDecoder().decode(plain);
+        } catch (e) {
+          throw new Error('비밀번호가 올바르지 않습니다.');
+        }
+      }
+
+      function safeGetStorage(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
+      function safeSetStorage(key, val) { try { window.localStorage.setItem(key, val); } catch (e) {} }
+      function safeRemoveStorage(key) { try { window.localStorage.removeItem(key); } catch (e) {} }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function utf8ToBase64(text) {
+        const bytes = new TextEncoder().encode(text);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        }
+        return window.btoa(binary);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function setSyncStatus(state, detail) {
+        const el = document.getElementById('syncStatus');
+        clearTimeout(syncStatusTimer);
+        el.classList.remove('ok', 'error');
+        el.textContent = '';
+        if (state === 'syncing') {
+          el.textContent = '동기화 중...';
+        } else if (state === 'done') {
+          el.textContent = 'GitHub 저장 완료!';
+          el.classList.add('ok');
+          syncStatusTimer = setTimeout(() => {
+            el.textContent = '';
+            el.classList.remove('ok');
+          }, 4000);
+        } else if (state === 'error') {
+          el.textContent = `저장 실패: ${detail || '오류'} `;
+          el.classList.add('error');
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'btn btn-sm';
+          retry.id = 'retrySyncBtn';
+          retry.textContent = '다시 저장';
+          el.appendChild(retry);
+        }
+      }
+
+      function authHeaders(extra) {
+        const headers = Object.assign({ Accept: 'application/vnd.github+json' }, extra || {});
+        if (adminToken) headers.Authorization = `Bearer ${adminToken}`;
+        return headers;
+      }
+
+      async function fetchDataFromApi() {
+        const res = await fetch(`${CONTENTS_URL}?t=${Date.now()}`, {
+          headers: authHeaders({ Accept: 'application/vnd.github.raw+json' }),
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        return res.json();
+      }
+
+      async function fetchDataFromPages() {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`data.json ${res.status}`);
+        return res.json();
+      }
+
+      async function fetchRemoteSha() {
+        const res = await fetch(`${CONTENTS_URL}?t=${Date.now()}`, {
+          headers: authHeaders(),
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error(`SHA 조회 실패 (${res.status})`);
+        const data = await res.json();
+        fileSha = data.sha || null;
+        return fileSha;
+      }
+
+      async function pushAppsToGitHub() {
+        if (!adminToken) throw new Error('관리자 토큰이 없습니다.');
+        const content = utf8ToBase64(JSON.stringify(apps, null, 2) + '\n');
+        const send = (sha) =>
+          fetch(CONTENTS_URL, {
+            method: 'PUT',
+            headers: authHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({
+              message: `앱 목록 동기화 (${apps.length}개)`,
+              content,
+              branch: 'main',
+              ...(sha ? { sha } : {})
+            })
+          });
+
+        let sha = fileSha || (await fetchRemoteSha());
+        let res = await send(sha);
+        if (res.status === 409) {
+          sha = await fetchRemoteSha();
+          res = await send(sha);
+        }
+        if (!res.ok) {
+          let detail = `HTTP ${res.status}`;
+          try {
+            const err = await res.json();
+            if (err && err.message) detail = `${res.status} · ${err.message}`;
+          } catch (e) {}
+          throw new Error(detail);
+        }
+        const data = await res.json();
+        if (data && data.content && data.content.sha) fileSha = data.content.sha;
+        return data;
+      }
+
+      async function commitToGitHub(label) {
+        renderApps();
+        if (!isAdmin) {
+          showToast('관리자 잠금 해제 후 추가·삭제할 수 있습니다.');
+          return false;
+        }
+        if (!dataLoaded) {
+          showToast('목록을 불러오지 못해 저장할 수 없습니다.');
+          return false;
+        }
+        if (syncing) {
+          commitQueued = true;
+          queuedLabel = label;
+          return true;
+        }
+        syncing = true;
+        updateAdminUi();
+        setSyncStatus('syncing');
+        try {
+          await pushAppsToGitHub();
+          setSyncStatus('done');
+          showToast(`${label} · 저장 완료!`);
+          return true;
+        } catch (err) {
+          setSyncStatus('error', err && err.message ? err.message : '오류');
+          showToast(`저장 실패: ${err && err.message ? err.message : '오류'}`);
+          return false;
+        } finally {
+          syncing = false;
+          updateAdminUi();
+          if (commitQueued) {
+            const nextLabel = queuedLabel || '앱 목록 동기화';
+            commitQueued = false;
+            queuedLabel = '';
+            commitToGitHub(nextLabel);
+          }
+        }
+      }
+
+      async function loadApps() {
+        isLoadingData = true;
+        loadError = '';
+        renderApps();
+        try {
+          let raw;
+          try {
+            raw = await fetchDataFromApi();
+          } catch (e) {
+            raw = await fetchDataFromPages();
+          }
+          if (!Array.isArray(raw)) throw new Error('앱 목록 형식이 올바르지 않습니다.');
+          apps = raw;
+          dataLoaded = true;
+          if (isAdmin) fetchRemoteSha().catch(() => {});
+        } catch (err) {
+          loadError = err && err.message ? err.message : '불러오기 실패';
+          dataLoaded = false;
+        } finally {
+          isLoadingData = false;
+          renderApps();
+        }
+      }
+
+      async function searchAppStoreIcon(name) {
+        const countries = ['kr', 'us', 'cn'];
+        for (const c of countries) {
+          try {
+            const res = await fetch(
+              `https://itunes.apple.com/search?term=${encodeURIComponent(name)}&country=${c}&entity=software&limit=1`
+            );
+            if (!res.ok) continue;
+            const data = await res.json();
+            if (data && data.results && data.results[0] && data.results[0].artworkUrl100) {
+              return data.results[0].artworkUrl100;
+            }
+          } catch (e) {}
+        }
+        return '';
+      }
+
+      function updateAdminUi() {
+        document.getElementById('addPanel').hidden = !isAdmin;
+        document.getElementById('logoutBtn').hidden = !isAdmin;
+        const btn = document.getElementById('adminBtn');
+        btn.textContent = !isAdmin ? '🔒 관리자' : syncing ? '🔓 관리자 (저장 중)' : '🔓 관리자';
+        renderApps();
+      }
+
+      function renderTabs() {
+        const tabsEl = document.getElementById('catTabs');
+        const allBtn = `<button type="button" class="cat-tab ${activeCat === 'all' ? 'active' : ''}" data-cat="all">전체</button>`;
+        const catBtns = CATEGORIES.map(
+          (c) => `<button type="button" class="cat-tab ${activeCat === c ? 'active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+        ).join('');
+        tabsEl.innerHTML = allBtn + catBtns;
+      }
+
+      function renderApps() {
+        const container = document.getElementById('appContainer');
+        if (isLoadingData) {
+          document.getElementById('countBadge').textContent = '불러오는 중';
+          container.innerHTML = '<div class="empty-state">앱 목록을 불러오는 중입니다…</div>';
+          return;
+        }
+        if (loadError) {
+          document.getElementById('countBadge').textContent = '0개';
+          container.innerHTML = `<div class="empty-state">불러오지 못했습니다.<br><small>${escapeHtml(loadError)}</small></div>`;
+          return;
+        }
+
+        const q = query.trim().toLowerCase();
+        let totalShown = 0;
+
+        const sections = CATEGORIES.filter((c) => activeCat === 'all' || c === activeCat)
+          .map((cat) => {
+            const matched = apps.filter(
+              (a) => a.category === cat && (!q || a.name.toLowerCase().includes(q) || a.category.toLowerCase().includes(q))
+            );
+            if (matched.length === 0) return '';
+            totalShown += matched.length;
+
+            const cardsHtml = matched
+              .map((a) => {
+                const initial = escapeHtml((a.name || '?').trim().slice(0, 2));
+                const iconHtml = a.icon
+                  ? `<img class="app-icon" src="${escapeHtml(a.icon)}" alt="${escapeHtml(a.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="app-icon-fallback" style="display:none;">${initial}</div>`
+                  : `<div class="app-icon-fallback">${initial}</div>`;
+                const delBtn = isAdmin
+                  ? `<button type="button" class="btn btn-sm btn-danger delete-app-btn" data-id="${escapeHtml(a.id)}">삭제</button>`
+                  : '';
+                return `
+                  <div class="app-card">
+                    <div class="app-left">
+                      ${iconHtml}
+                      <div class="app-info">
+                        <div class="app-name" title="${escapeHtml(a.name)}">${escapeHtml(a.name)}</div>
+                        <div class="app-cat">${escapeHtml(a.category)}</div>
+                      </div>
+                    </div>
+                    ${delBtn}
+                  </div>
+                `;
+              })
+              .join('');
+
+            return `
+              <section class="cat-section">
+                <div class="cat-header">
+                  <h2 class="cat-title">${escapeHtml(cat)}</h2>
+                  <span class="cat-count">${matched.length}개</span>
+                </div>
+                <div class="app-grid">${cardsHtml}</div>
+              </section>
+            `;
+          })
+          .filter(Boolean)
+          .join('');
+
+        document.getElementById('countBadge').textContent = `${totalShown}개`;
+        container.innerHTML = sections || '<div class="empty-state">검색 조건에 맞는 앱이 없어요.</div>';
+      }
+
+      document.getElementById('addAppForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!isAdmin) return;
+        const name = document.getElementById('appNameInput').value.trim();
+        const category = document.getElementById('appCategoryInput').value;
+        let icon = document.getElementById('appIconInput').value.trim();
+        if (!name) return;
+
+        const submitBtn = document.getElementById('addSubmitBtn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = '아이콘 찾는 중...';
+        try {
+          if (!icon) {
+            icon = await searchAppStoreIcon(name);
+          }
+          apps.unshift({
+            id: 'app_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+            name,
+            category,
+            icon
+          });
+          document.getElementById('appNameInput').value = '';
+          document.getElementById('appIconInput').value = '';
+          commitToGitHub(`"${name}" 추가`);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '앱 추가하기';
+        }
+      });
+
+      document.getElementById('catTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-tab');
+        if (!btn) return;
+        activeCat = btn.dataset.cat;
+        renderTabs();
+        renderApps();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        query = e.target.value;
+        renderApps();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('#retrySyncBtn')) {
+          commitToGitHub('다시 저장');
+          return;
+        }
+        const delBtn = e.target.closest('.delete-app-btn');
+        if (delBtn) {
+          if (!isAdmin) return;
+          const id = delBtn.dataset.id;
+          const target = apps.find((a) => a.id === id);
+          if (!target) return;
+          if (!window.confirm(`'${target.name}' 앱을 목록에서 삭제할까요?`)) return;
+          apps = apps.filter((a) => a.id !== id);
+          commitToGitHub(`"${target.name}" 삭제`);
+        }
+      });
+
+      document.getElementById('adminBtn').addEventListener('click', () => {
+        document.getElementById('adminErrorMsg').textContent = '';
+        document.getElementById('adminModalBackdrop').classList.add('open');
+        setTimeout(() => document.getElementById('adminPasswordInput').focus(), 50);
+      });
+      document.getElementById('closeAdminModalBtn').addEventListener('click', () => {
+        document.getElementById('adminModalBackdrop').classList.remove('open');
+      });
+      document.getElementById('adminModalBackdrop').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+      });
+      document.getElementById('adminForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pw = document.getElementById('adminPasswordInput').value;
+        const errEl = document.getElementById('adminErrorMsg');
+        errEl.textContent = '';
+        try {
+          const token = await decryptAdminBox(pw);
+          adminToken = token;
+          isAdmin = true;
+          safeSetStorage(TOKEN_KEY, token);
+          document.getElementById('adminPasswordInput').value = '';
+          document.getElementById('adminModalBackdrop').classList.remove('open');
+          updateAdminUi();
+          await loadApps();
+          showToast('관리자 모드로 연결되었습니다.');
+        } catch (err) {
+          errEl.textContent = err && err.message ? err.message : '잠금 해제 실패';
+        }
+      });
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        adminToken = '';
+        isAdmin = false;
+        safeRemoveStorage(TOKEN_KEY);
+        setSyncStatus('idle');
+        updateAdminUi();
+        showToast('로그아웃했습니다.');
+      });
+
+      const savedToken = safeGetStorage(TOKEN_KEY);
+      if (savedToken) {
+        adminToken = savedToken;
+        isAdmin = true;
+      }
+      renderTabs();
+      updateAdminUi();
+      loadApps();
+    })();
+  </script>
+</body>
+</html>
