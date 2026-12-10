@@ -823,8 +823,9 @@
             const cardsHtml = matched
               .map((a) => {
                 const initial = escapeHtml((a.name || '?').trim().slice(0, 2));
-                const iconHtml = a.icon
-                  ? `<img class="app-icon" src="${escapeHtml(a.icon)}" alt="${escapeHtml(a.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="app-icon-fallback" style="display:none;">${initial}</div>`
+                const safeIcon = /^https?:\/\//i.test(String(a.icon || '').trim()) ? String(a.icon).trim() : '';
+                const iconHtml = safeIcon
+                  ? `<img class="app-icon" src="${escapeHtml(safeIcon)}" alt="${escapeHtml(a.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="app-icon-fallback" style="display:none;">${initial}</div>`
                   : `<div class="app-icon-fallback">${initial}</div>`;
                 const delBtn = isAdmin
                   ? `<button type="button" class="btn btn-sm btn-danger delete-app-btn" data-id="${escapeHtml(a.id)}">삭제</button>`
@@ -873,11 +874,16 @@
         const batch = missing.slice(0, 15);
         let filled = 0;
         for (let i = 0; i < batch.length; i++) {
+          const targetId = batch[i].id;
+          const targetName = batch[i].name;
           btn.textContent = `아이콘 찾는 중 (${i + 1}/${batch.length})...`;
-          const icon = await searchAppStoreIcon(batch[i].name);
+          const icon = await searchAppStoreIcon(targetName);
           if (icon) {
-            batch[i].icon = icon;
-            filled++;
+            const current = apps.find((a) => a.id === targetId);
+            if (current) {
+              current.icon = icon;
+              filled++;
+            }
           }
           await new Promise((r) => setTimeout(r, 1200));
         }
