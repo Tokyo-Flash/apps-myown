@@ -482,10 +482,10 @@
     <main id="appContainer"></main>
   </div>
 
-  <div class="modal-backdrop" id="adminModalBackdrop">
+  <div class="modal-backdrop" id="adminModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
     <div class="modal">
       <div class="modal-header">
-        <h3>🔐 관리자 잠금 해제</h3>
+        <h3 id="adminModalTitle">🔐 관리자 잠금 해제</h3>
         <button type="button" class="btn btn-sm" id="closeAdminModalBtn">닫기</button>
       </div>
       <form id="adminForm">
@@ -648,8 +648,13 @@
         return res.json();
       }
 
-      async function fetchDataFromPages() {
-        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+      // 정적 data.json을 직접 읽는다. 일반 방문자는 브라우저 캐시를 그대로
+      // 써서 Contents API를 부르지 않고, 관리자(isAdmin)는 저장 직후 바뀐
+      // 내용을 바로 확인해야 하므로 같은 정적 파일에 캐시 무력화 쿼리만 붙인다.
+      // Contents API(fetchDataFromApi)는 Pages 읽기가 실패할 때만 폴백으로 쓴다.
+      async function fetchDataFromPages(fresh) {
+        const url = fresh ? `./data.json?t=${Date.now()}` : './data.json';
+        const res = await fetch(url, fresh ? { cache: 'no-store' } : {});
         if (!res.ok) throw new Error(`data.json ${res.status}`);
         return res.json();
       }
@@ -745,9 +750,9 @@
         try {
           let raw;
           try {
+            raw = await fetchDataFromPages(isAdmin);
+          } catch (pagesErr) {
             raw = await fetchDataFromApi();
-          } catch (e) {
-            raw = await fetchDataFromPages();
           }
           if (!Array.isArray(raw)) throw new Error('앱 목록 형식이 올바르지 않습니다.');
           apps = raw;
@@ -956,16 +961,41 @@
         }
       });
 
-      document.getElementById('adminBtn').addEventListener('click', () => {
+      // ---------- 모달 접근성: 포커스 복귀 ----------
+      // 모달을 열 때 포커스가 있던 요소를 기억해 두었다가, 모달을 닫을 때 되돌린다.
+      let lastFocusedElement = null;
+      function rememberFocusedElement() {
+        lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      }
+      function restoreFocusedElement() {
+        if (lastFocusedElement && document.contains(lastFocusedElement)) {
+          lastFocusedElement.focus();
+        }
+        lastFocusedElement = null;
+      }
+
+      function openAdminModal() {
+        rememberFocusedElement();
         document.getElementById('adminErrorMsg').textContent = '';
         document.getElementById('adminModalBackdrop').classList.add('open');
         setTimeout(() => document.getElementById('adminPasswordInput').focus(), 50);
-      });
-      document.getElementById('closeAdminModalBtn').addEventListener('click', () => {
-        document.getElementById('adminModalBackdrop').classList.remove('open');
-      });
+      }
+      function closeAdminModal() {
+        const backdrop = document.getElementById('adminModalBackdrop');
+        if (!backdrop.classList.contains('open')) return;
+        backdrop.classList.remove('open');
+        restoreFocusedElement();
+      }
+      document.getElementById('adminBtn').addEventListener('click', openAdminModal);
+      document.getElementById('closeAdminModalBtn').addEventListener('click', closeAdminModal);
       document.getElementById('adminModalBackdrop').addEventListener('click', (e) => {
-        if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+        if (e.target === e.currentTarget) closeAdminModal();
+      });
+      // Esc 키로 열려 있는 모달 닫기
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAdminModal();
+        }
       });
       document.getElementById('adminForm').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -978,7 +1008,7 @@
           isAdmin = true;
           safeSetStorage(TOKEN_KEY, token);
           document.getElementById('adminPasswordInput').value = '';
-          document.getElementById('adminModalBackdrop').classList.remove('open');
+          closeAdminModal();
           updateAdminUi();
           await loadApps();
           showToast('관리자 모드로 연결되었습니다.');
